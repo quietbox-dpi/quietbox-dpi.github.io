@@ -21,7 +21,7 @@
   --shape-md: 18px;
   --shape-lg: 24px;
   --shape-xl: 32px;
-  --shape-full: 9999px;
+  --shape-full: 32px;
 
   --motion-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
