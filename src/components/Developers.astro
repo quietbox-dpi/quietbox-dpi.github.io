@@ -1,0 +1,160 @@
+---
+const developers = [
+  {
+    name: 'slideglide',
+    role: 'Lead Dev',
+    href: 'https://github.com/slideglide',
+    avatar: 'https://github.com/slideglide.png?size=160',
+  },
+  {
+    name: 'x0thra',
+    role: 'Lead Dev, Website Maintainer',
+    href: 'https://github.com/x0thra',
+    avatar: 'https://github.com/x0thra.png?size=160',
+  },
+];
+---
+
+<section class="section section-devs" id="gelistiriciler">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Geliştiriciler</h2>
+      <p class="section-lead">quietbox projesini geliştiren ve sürdüren ekip.</p>
+    </div>
+
+    <div class="dev-grid">
+      {developers.map((dev, index) => (
+        <a
+          href={dev.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="dev-card reveal"
+          style={`--reveal-delay: ${index * 80}ms;`}
+          data-ripple
+        >
+          <img
+            src={dev.avatar}
+            alt={`${dev.name} GitHub profil fotoğrafı`}
+            width="56"
+            height="56"
+            loading="lazy"
+            class="dev-avatar"
+          />
+
+          <div class="dev-info">
+            <strong class="dev-name">{dev.name}</strong>
+            <span class="dev-role">{dev.role}</span>
+          </div>
+
+          <svg
+            class="dev-arrow"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 17 17 7" />
+            <path d="M8 7h9v9" />
+          </svg>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-devs {
+    padding-top: clamp(1.5rem, 4vw, 2.75rem);
+  }
+
+  .dev-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 780px;
+  }
+
+  .dev-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 1.35rem;
+    border-radius: var(--shape-lg);
+    background: var(--md-surface-container);
+    border: 1px solid color-mix(in srgb, var(--md-outline-variant) 35%, transparent);
+    transition:
+      transform 320ms var(--motion-spring),
+      background-color 220ms var(--motion-standard),
+      border-color 220ms var(--motion-standard);
+  }
+
+  .dev-card:hover {
+    transform: translateY(-3px);
+    background: var(--md-surface-container-high);
+    border-color: color-mix(in srgb, var(--md-primary) 30%, transparent);
+  }
+
+  .dev-avatar {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: var(--shape-full);
+    object-fit: cover;
+    background: var(--md-surface-container-high);
+    border: 2px solid color-mix(in srgb, var(--md-primary) 35%, transparent);
+    transition:
+      border-radius 300ms var(--motion-spring),
+      border-color 220ms var(--motion-standard);
+  }
+
+  .dev-card:hover .dev-avatar {
+    border-radius: 16px;
+    border-color: var(--md-primary);
+  }
+
+  .dev-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .dev-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--md-on-surface);
+  }
+
+  .dev-role {
+    font-size: 0.88rem;
+    color: var(--md-on-surface-variant);
+  }
+
+  .dev-arrow {
+    flex-shrink: 0;
+    color: var(--md-on-surface-variant);
+    transition:
+      transform 260ms var(--motion-spring),
+      color 200ms var(--motion-standard);
+  }
+
+  .dev-card:hover .dev-arrow {
+    transform: translate(2px, -2px);
+    color: var(--md-primary);
+  }
+
+  @media (max-width: 640px) {
+    .dev-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

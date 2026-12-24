@@ -1,0 +1,121 @@
+---
+const features = [
+  {
+    title: 'Otomatik engel taraması',
+    tag: 'blockcheck',
+    body: 'Her servis sağlayıcı farklı DPI kuralları uygular. quietbox bağlantıdaki engeli ölçer; paket bölme (split/disorder) ve sahte paket kombinasyonlarını deneyip çalışan kuralı bulur.',
+  },
+  {
+    title: 'DNS zehirlenme tespiti',
+    tag: 'DoH · DoT',
+    body: 'Yalnızca en hızlı DNS sunucusunu seçmekle kalmaz, gelen yanıtların ISS tarafından değiştirilip değiştirilmediğini de kontrol eder. Cloudflare, Quad9, AdGuard, Google veya kendi sunucunu kullanabilirsin.',
+  },
+  {
+    title: 'Alan adına özel profiller',
+    tag: 'Profiller',
+    body: 'İstersen tüm trafiğe tek bir strateji uygula, istersen yalnızca belirlediğin siteler ve alt alan adları için ayrı kurallar tanımla.',
+  },
+  {
+    title: 'Rust tabanlı hafif çekirdek',
+    tag: 'quietbox-core',
+    body: 'Çekirdek motor ve arka plan servisi Rust ile yazılıyor. Arayüz kapalıyken bile sistemde düşük bellek ve işlemci kullanımıyla çalışır.',
+  },
+];
+---
+
+<section class="section section-tinted" id="ozellikler">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">İçeride neler var?</h2>
+      <p class="section-lead">
+        Komut satırında tek tek parametre denemek yerine, günlük kullanımda gerçekten işe yarayan dört temel parça.
+      </p>
+    </div>
+
+    <div class="cap-grid">
+      {features.map((item, index) => (
+        <article class="cap-card reveal" style={`--reveal-delay: ${index * 70}ms;`}>
+          <div class="cap-top">
+            <h3>{item.title}</h3>
+            <span class="cap-tag">{item.tag}</span>
+          </div>
+          <p>{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-tinted {
+    background: var(--md-surface-container-low);
+    border-block: 1px solid color-mix(in srgb, var(--md-outline-variant) 35%, transparent);
+  }
+
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .cap-card {
+    padding: clamp(1.4rem, 3vw, 1.95rem);
+    border-radius: var(--shape-lg);
+    background: var(--md-surface-container);
+    border: 1px solid color-mix(in srgb, var(--md-outline-variant) 32%, transparent);
+    transition:
+      transform 320ms var(--motion-spring),
+      background-color 240ms var(--motion-standard),
+      border-color 240ms var(--motion-standard);
+  }
+
+  .cap-card:hover {
+    transform: translateY(-3px);
+    background: var(--md-surface-container-high);
+    border-color: color-mix(in srgb, var(--md-primary) 26%, transparent);
+  }
+
+  .cap-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .cap-top h3 {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--md-on-surface);
+  }
+
+  .cap-tag {
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--shape-full);
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: border-radius 260ms var(--motion-spring);
+  }
+
+  .cap-card:hover .cap-tag {
+    border-radius: 8px;
+  }
+
+  .cap-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--md-on-surface-variant);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 760px) {
+    .cap-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

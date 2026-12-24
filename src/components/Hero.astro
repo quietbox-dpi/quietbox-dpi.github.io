@@ -1,0 +1,639 @@
+---
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="status-pill reveal" style="--reveal-delay: 0ms;">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Geliştirme aşamasında · Yakında yayında</span>
+      </div>
+
+      <h1 class="hero-title reveal" style="--reveal-delay: 70ms;">
+        VPN kullanmadan, hız kaybetmeden engelleri aş.
+      </h1>
+
+      <p class="hero-desc reveal" style="--reveal-delay: 140ms;">
+        quietbox, internet trafiğini başka bir ülkeden dolaştırmadan DPI tabanlı site engellerini aşan açık kaynaklı bir
+        uygulamadır.
+      </p>
+
+      <div class="hero-actions reveal" style="--reveal-delay: 210ms;">
+        <a
+          href="https://github.com/quietbox-dpi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="md-btn md-btn-filled"
+          data-ripple
+        >
+          <span>GitHub'da takip et</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7" />
+            <path d="M8 7h9v9" />
+          </svg>
+        </a>
+
+        <a href="#fark" class="md-btn md-btn-tonal" data-ripple>
+          VPN ile farkı ne?
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" style="--reveal-delay: 160ms;">
+      <div class="interactive-card" id="hero-demo" data-active="true">
+        <div class="card-top">
+          <div class="ring-stage">
+            <svg class="expressive-halo" viewBox="0 0 200 200" aria-hidden="true">
+              <path
+                d="M100 12 C112 12 119 20 130 23 C141 26 151 22 160 30 C169 38 167 49 173 59 C179 69 189 74 189 86 C189 98 181 106 181 118 C181 130 187 140 180 150 C173 160 162 160 153 168 C144 176 140 187 128 189 C116 191 107 183 95 184 C83 185 73 192 62 187 C51 182 49 171 40 163 C31 155 20 153 16 141 C12 129 19 120 17 108 C15 96 8 87 12 75 C16 63 27 60 34 50 C41 40 42 29 53 23 C64 17 74 22 85 18 C92 15 95 12 100 12 Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              />
+            </svg>
+
+            <button
+              type="button"
+              class="power-ring"
+              id="power-toggle"
+              aria-pressed="true"
+              aria-label="Bağlantı önizlemesini aç veya kapat"
+              data-ripple
+            >
+              <span class="power-core">
+                <svg class="power-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 3v9" />
+                  <path d="M6.8 6.8a8 8 0 1 0 10.4 0" />
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="state-readout">
+            <strong class="state-title" id="demo-title">Açık</strong>
+            <span class="state-sub" id="demo-sub">Engelli siteler doğrudan açılır</span>
+          </div>
+
+          <span class="demo-hint">Farkı görmek için düğmeye dokun</span>
+        </div>
+
+        <div class="flow-panel" aria-hidden="true">
+          <div class="flow-track">
+            <div class="flow-node">
+              <span class="node-dot"></span>
+              <span class="node-label">Cihazın</span>
+            </div>
+
+            <div class="flow-lane">
+              <span class="lane-line"></span>
+              <span class="packet packet-a"></span>
+              <span class="packet packet-b"></span>
+              <span class="packet packet-blocked"></span>
+              <span class="dpi-gate">
+                <span class="dpi-bar"></span>
+                <span class="dpi-label">DPI</span>
+              </span>
+            </div>
+
+            <div class="flow-node flow-node-target">
+              <span class="node-dot"></span>
+              <span class="node-label">Hedef site</span>
+            </div>
+          </div>
+        </div>
+
+        <dl class="detail-list">
+          <div class="detail-row">
+            <dt>Bağlantı yolu</dt>
+            <dd id="demo-route">Doğrudan · VPN sunucusu yok</dd>
+          </div>
+          <div class="detail-row">
+            <dt>DNS koruması</dt>
+            <dd id="demo-dns">Şifreli (DoH / DoT)</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Gecikme etkisi</dt>
+            <dd id="demo-latency">Ek ping oluşturmaz</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 7vw, 5.75rem) clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.95rem;
+    margin-bottom: 1.5rem;
+    border-radius: var(--shape-full);
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--md-primary);
+    animation: gentle-pulse 2.6s var(--motion-standard) infinite;
+  }
+
+  @keyframes gentle-pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.35);
+      opacity: 0.55;
+    }
+  }
+
+  .hero-title {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    color: var(--md-on-surface);
+  }
+
+  .hero-desc {
+    margin: 0 0 2rem;
+    max-width: 54ch;
+    font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+    color: var(--md-on-surface-variant);
+    line-height: 1.68;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  /* Interactive Material 3 Card */
+  .interactive-card {
+    background: var(--md-surface-container);
+    border: 1px solid color-mix(in srgb, var(--md-outline-variant) 50%, transparent);
+    border-radius: var(--shape-xl);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    transition:
+      border-color 360ms var(--motion-standard),
+      background-color 360ms var(--motion-standard);
+  }
+
+  .interactive-card[data-active='false'] {
+    background: var(--md-surface-container-low);
+  }
+
+  .card-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ring-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 172px;
+    height: 172px;
+    margin-bottom: 1.1rem;
+  }
+
+  .expressive-halo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--md-primary);
+    opacity: 0.34;
+    pointer-events: none;
+    animation: halo-spin 26s linear infinite;
+    transition:
+      opacity 420ms var(--motion-emphasized),
+      transform 520ms var(--motion-spring),
+      color 320ms var(--motion-standard);
+  }
+
+  .interactive-card[data-active='false'] .expressive-halo {
+    opacity: 0.14;
+    color: var(--md-outline);
+    transform: scale(0.9);
+    animation-play-state: paused;
+  }
+
+  @keyframes halo-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .power-ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 132px;
+    height: 132px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: inset 0 0 0 3.5px var(--md-primary);
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+      transform 340ms var(--motion-spring),
+      box-shadow 320ms var(--motion-standard),
+      border-radius 300ms var(--motion-spring);
+  }
+
+  .power-ring:hover {
+    transform: scale(1.045);
+  }
+
+  .power-ring:active {
+    transform: scale(0.94);
+    border-radius: 40%;
+  }
+
+  .interactive-card[data-active='false'] .power-ring {
+    box-shadow: inset 0 0 0 3.5px var(--md-outline-variant);
+  }
+
+  .power-core {
+    display: grid;
+    place-items: center;
+    width: 102px;
+    height: 102px;
+    border-radius: 50%;
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    transition:
+      background-color 340ms var(--motion-emphasized),
+      color 340ms var(--motion-emphasized),
+      transform 420ms var(--motion-spring),
+      border-radius 320ms var(--motion-spring);
+  }
+
+  .power-ring:active .power-core {
+    border-radius: 36%;
+  }
+
+  .interactive-card[data-active='false'] .power-core {
+    background: var(--md-surface-container-high);
+    color: var(--md-on-surface-variant);
+    transform: scale(0.93);
+  }
+
+  .power-icon {
+    width: 34px;
+    height: 34px;
+    transition: transform 420ms var(--motion-spring);
+  }
+
+  .interactive-card[data-active='true'] .power-ring:hover .power-icon {
+    transform: scale(1.08);
+  }
+
+  .state-readout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .state-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--md-on-surface);
+  }
+
+  .state-sub {
+    font-size: 0.92rem;
+    color: var(--md-on-surface-variant);
+  }
+
+  .demo-hint {
+    margin-top: 0.65rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--shape-full);
+    background: var(--md-surface-container-high);
+    color: var(--md-on-surface-variant);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  /* Live Packet-Flow Schematic */
+  .flow-panel {
+    margin-top: 1.5rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--shape-md);
+    background: var(--md-surface-container-high);
+  }
+
+  .flow-track {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .flow-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .node-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--md-primary);
+    transition: background-color 300ms var(--motion-standard);
+  }
+
+  .interactive-card[data-active='false'] .flow-node-target .node-dot {
+    background: var(--md-outline-variant);
+  }
+
+  .node-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--md-on-surface-variant);
+    white-space: nowrap;
+  }
+
+  .flow-lane {
+    position: relative;
+    height: 34px;
+    display: flex;
+    align-items: center;
+  }
+
+  .lane-line {
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--md-outline-variant);
+  }
+
+  .dpi-gate {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .dpi-bar {
+    width: 3px;
+    height: 20px;
+    border-radius: 3px;
+    background: var(--md-outline);
+    transition: background-color 300ms var(--motion-standard);
+  }
+
+  .interactive-card[data-active='false'] .dpi-bar {
+    background: var(--md-error);
+  }
+
+  .dpi-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--md-on-surface-variant);
+    background: var(--md-surface-container-high);
+    padding: 0 0.25rem;
+    line-height: 1;
+  }
+
+  .packet {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 8px;
+    border-radius: var(--shape-full);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .packet-a,
+  .packet-b {
+    width: 14px;
+    background: var(--md-primary);
+    opacity: 0;
+  }
+
+  .interactive-card[data-active='true'] .packet-a {
+    animation: packet-pass 2.2s var(--motion-standard) infinite;
+  }
+
+  .interactive-card[data-active='true'] .packet-b {
+    animation: packet-pass-split 2.2s var(--motion-standard) infinite;
+  }
+
+  .packet-blocked {
+    width: 24px;
+    background: var(--md-error);
+    opacity: 0;
+  }
+
+  .interactive-card[data-active='false'] .packet-blocked {
+    animation: packet-halt 2s var(--motion-standard) infinite;
+  }
+
+  @keyframes packet-pass {
+    0% {
+      left: 0%;
+      width: 22px;
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    40% {
+      left: 36%;
+      width: 11px;
+      transform: translateY(-8px);
+    }
+    60% {
+      left: 58%;
+      width: 11px;
+      transform: translateY(-8px);
+    }
+    88% {
+      left: calc(100% - 14px);
+      width: 14px;
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+    100% {
+      left: calc(100% - 14px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes packet-pass-split {
+    0% {
+      left: 0%;
+      width: 22px;
+      opacity: 0;
+    }
+    12% {
+      opacity: 0;
+    }
+    38% {
+      left: 34%;
+      width: 11px;
+      opacity: 1;
+      transform: translateY(2px);
+    }
+    62% {
+      left: 56%;
+      width: 11px;
+      opacity: 1;
+      transform: translateY(2px);
+    }
+    88% {
+      left: calc(100% - 14px);
+      width: 14px;
+      opacity: 0.9;
+      transform: translateY(-50%);
+    }
+    100% {
+      left: calc(100% - 14px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes packet-halt {
+    0% {
+      left: 0%;
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    52% {
+      left: calc(50% - 28px);
+      opacity: 1;
+    }
+    65% {
+      left: calc(50% - 34px);
+      opacity: 0.8;
+    }
+    85%, 100% {
+      left: calc(50% - 34px);
+      opacity: 0;
+    }
+  }
+
+  .detail-list {
+    margin: 1.25rem 0 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.72rem 0.25rem;
+    border-top: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+    font-size: 0.9rem;
+  }
+
+  .detail-row:first-child {
+    border-top: 0;
+  }
+
+  .detail-row dt {
+    color: var(--md-on-surface-variant);
+  }
+
+  .detail-row dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--md-on-surface);
+    text-align: right;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status-dot,
+    .expressive-halo,
+    .packet-a,
+    .packet-b,
+    .packet-blocked {
+      animation: none;
+    }
+
+    .interactive-card[data-active='true'] .packet-a {
+      left: 72%;
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  const card = document.getElementById('hero-demo');
+  const button = document.getElementById('power-toggle');
+  const title = document.getElementById('demo-title');
+  const sub = document.getElementById('demo-sub');
+  const route = document.getElementById('demo-route');
+  const dns = document.getElementById('demo-dns');
+  const latency = document.getElementById('demo-latency');
+
+  button?.addEventListener('click', () => {
+    if (!card) return;
+    const isActive = card.dataset.active === 'true';
+    const next = !isActive;
+    card.dataset.active = String(next);
+    button.setAttribute('aria-pressed', String(next));
+
+    if (title) title.textContent = next ? 'Açık' : 'Kapalı';
+    if (sub) {
+      sub.textContent = next
+        ? 'Engelli siteler doğrudan açılır'
+        : 'Bağlantı DPI filtresine takılıyor';
+    }
+    if (route) route.textContent = next ? 'Doğrudan · VPN sunucusu yok' : 'Standart ISS bağlantısı';
+    if (dns) dns.textContent = next ? 'Şifreli (DoH / DoT)' : 'ISS varsayılan DNS';
+    if (latency) latency.textContent = next ? 'Ek ping oluşturmaz' : 'Engelli sitelere ulaşılamıyor';
+  });
+</script>

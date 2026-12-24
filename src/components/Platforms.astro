@@ -1,0 +1,327 @@
+---
+const platforms = [
+  { name: 'Windows', type: 'Masaüstü' },
+  { name: 'macOS', type: 'Masaüstü' },
+  { name: 'Linux', type: 'Masaüstü' },
+  { name: 'Android', type: 'Mobil' },
+  { name: 'iOS', type: 'Mobil' },
+];
+
+const repos = [
+  {
+    name: 'quietbox-core',
+    href: 'https://github.com/quietbox-dpi/quietbox-core',
+    summary: 'DPI paket bölme motoru, şifreli DNS çözümleyici ve bağlantı tarayıcısı.',
+  },
+  {
+    name: 'quietbox-common',
+    href: 'https://github.com/quietbox-dpi/quietbox-common',
+    summary: 'Tüm uygulamaların paylaştığı yapılandırma formatı ve test listeleri.',
+  },
+  {
+    name: 'quietbox-desktop',
+    href: 'https://github.com/quietbox-dpi/quietbox-desktop',
+    summary: 'Masaüstü arayüzü ve arka plan servisi.',
+  },
+];
+---
+
+<section class="section" id="platformlar">
+  <div class="container">
+    <div class="coming-banner reveal">
+      <div class="banner-copy">
+        <span class="coming-pill">Yakında...</span>
+        <h2 class="banner-title">Tek çekirdek, tüm cihazların için.</h2>
+        <p class="banner-lead">
+          quietbox şu an aktif geliştirme aşamasında. İlk sürümler hazır olduğunda Windows, macOS, Linux, Android ve
+          iOS için yayınlanacak.
+        </p>
+      </div>
+
+      <ul class="platform-grid" aria-label="Desteklenecek platformlar">
+        {platforms.map((item, index) => (
+          <li class="platform-chip reveal" style={`--reveal-delay: ${80 + index * 55}ms;`}>
+            <span class="platform-icon" aria-hidden="true">
+              {item.name === 'Windows' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 5.5 10.5 4.4V11.5H3V5.5Zm8.8-1.3L21 3V11.5H11.8V4.2ZM3 12.8H10.5V19.9L3 18.8V12.8Zm8.8 0H21V21L11.8 19.8V12.8Z" />
+                </svg>
+              )}
+              {item.name === 'macOS' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16.37 12.69c-.02-2.28 1.86-3.38 1.94-3.43-1.06-1.55-2.71-1.76-3.29-1.78-1.4-.14-2.74.83-3.45.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.59-.74 2.98-.74 1.39 0 1.79.74 3 .71 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.44-.94-2.47-3.71ZM14.12 5.95c.63-.77 1.06-1.84.94-2.9-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.05-.51 2.68-1.27Z" />
+                </svg>
+              )}
+              {item.name === 'Linux' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd">
+                  <path d="M12 2.2c-2.65 0-4.4 2.15-4.4 5.25 0 1.38.18 2.46-.64 3.74-.86 1.34-2.16 2.88-2.16 5.06 0 1.48.62 2.6 1.65 3.31-.24.33-.35.69-.3 1.04.12.78 1.18 1.2 2.8 1.2 1.1 0 1.98-.26 2.4-.72h1.3c.42.46 1.3.72 2.4.72 1.62 0 2.68-.42 2.8-1.2.05-.35-.06-.71-.3-1.04 1.03-.71 1.65-1.83 1.65-3.31 0-2.18-1.3-3.72-2.16-5.06-.82-1.28-.64-2.36-.64-3.74C16.4 4.35 14.65 2.2 12 2.2Zm-1.55 3.9a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9Zm3.1 0a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9ZM12 8.45c1.1 0 1.85.56 1.85 1.02 0 .48-.88 1.08-1.85 1.08s-1.85-.6-1.85-1.08c0-.46.75-1.02 1.85-1.02Zm0 3.25c1.95 0 3.35 1.72 3.35 4.1 0 1.56-.78 2.75-1.95 3.25h-2.8c-1.17-.5-1.95-1.69-1.95-3.25 0-2.38 1.4-4.1 3.35-4.1Z" />
+                </svg>
+              )}
+              {item.name === 'Android' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd">
+                  <path d="M16.53 8.21 18.2 5.3a.45.45 0 0 0-.16-.61.45.45 0 0 0-.62.16l-1.7 2.95A10.17 10.17 0 0 0 12 7.1c-1.34 0-2.61.25-3.72.7L6.58 4.85a.45.45 0 0 0-.62-.16.45.45 0 0 0-.16.61l1.67 2.91C4.78 9.65 3.12 12.27 3 15.5h18c-.12-3.23-1.78-5.85-4.47-7.29ZM8.5 13.1a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9Zm7 0a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9Z" />
+                </svg>
+              )}
+              {item.name === 'iOS' && (
+                <svg width="24" height="20" viewBox="0 0 28 20" fill="currentColor">
+                  <text
+                    x="14"
+                    y="14.2"
+                    text-anchor="middle"
+                    font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif"
+                    font-size="11.5"
+                    font-weight="700"
+                    letter-spacing="-0.03em"
+                  >
+                    iOS
+                  </text>
+                </svg>
+              )}
+            </span>
+            <span class="platform-meta">
+              <strong>{item.name}</strong>
+              <span>{item.type}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="oss-block reveal" style="--reveal-delay: 120ms;">
+      <div class="oss-head">
+        <h3>Geliştirme süreci açık kaynak</h3>
+        <p>
+          Tüm bileşenler Rust ile yazılıyor ve GitHub üzerinde açık olarak geliştiriliyor. İlerlemeyi doğrudan
+          depolardan takip edebilirsin.
+        </p>
+      </div>
+
+      <div class="repo-list">
+        {repos.map((repo) => (
+          <a
+            href={repo.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="repo-row"
+            data-ripple
+          >
+            <div class="repo-text">
+              <strong>{repo.name}</strong>
+              <span>{repo.summary}</span>
+            </div>
+            <svg class="repo-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .coming-banner {
+    background: var(--md-surface-container);
+    border: 1px solid color-mix(in srgb, var(--md-primary) 24%, transparent);
+    border-radius: var(--shape-xl);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    display: grid;
+    gap: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .banner-copy {
+    max-width: 620px;
+  }
+
+  .coming-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.95rem;
+    margin-bottom: 1rem;
+    border-radius: var(--shape-full);
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .banner-title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--md-on-surface);
+  }
+
+  .banner-lead {
+    margin: 0;
+    color: var(--md-on-surface-variant);
+    font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+    line-height: 1.65;
+  }
+
+  .platform-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .platform-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.05rem;
+    border-radius: var(--shape-md);
+    background: var(--md-surface-container-high);
+    border: 1px solid color-mix(in srgb, var(--md-outline-variant) 40%, transparent);
+    transition:
+      transform 320ms var(--motion-spring),
+      border-radius 300ms var(--motion-spring),
+      background-color 220ms var(--motion-standard);
+  }
+
+  .platform-chip:hover {
+    transform: translateY(-3px);
+    border-radius: var(--shape-lg);
+    background: var(--md-primary-container);
+  }
+
+  .platform-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--md-surface-container);
+    color: var(--md-primary);
+    transition:
+      background-color 220ms var(--motion-standard),
+      color 220ms var(--motion-standard),
+      transform 320ms var(--motion-spring);
+  }
+
+  .platform-chip:hover .platform-icon {
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    transform: scale(1.06);
+  }
+
+  .platform-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .platform-meta strong {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--md-on-surface);
+  }
+
+  .platform-meta span {
+    font-size: 0.8rem;
+    color: var(--md-on-surface-variant);
+  }
+
+  .oss-block {
+    margin-top: 1.5rem;
+    background: var(--md-surface-container-low);
+    border: 1px solid color-mix(in srgb, var(--md-outline-variant) 35%, transparent);
+    border-radius: var(--shape-xl);
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  }
+
+  .oss-head {
+    margin-bottom: 1.25rem;
+  }
+
+  .oss-head h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .oss-head p {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--md-on-surface-variant);
+    font-size: 0.95rem;
+  }
+
+  .repo-list {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .repo-row {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: var(--shape-md);
+    background: var(--md-surface-container);
+    border: 1px solid transparent;
+    transition:
+      background-color 220ms var(--motion-standard),
+      border-color 220ms var(--motion-standard),
+      transform 280ms var(--motion-spring);
+  }
+
+  .repo-row:hover {
+    background: var(--md-surface-container-high);
+    border-color: color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
+    transform: translateX(3px);
+  }
+
+  .repo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .repo-text strong {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--md-primary);
+  }
+
+  .repo-text span {
+    font-size: 0.9rem;
+    color: var(--md-on-surface-variant);
+  }
+
+  .repo-arrow {
+    flex-shrink: 0;
+    color: var(--md-on-surface-variant);
+    transition:
+      transform 260ms var(--motion-spring),
+      color 200ms var(--motion-standard);
+  }
+
+  .repo-row:hover .repo-arrow {
+    transform: translate(2px, -2px);
+    color: var(--md-primary);
+  }
+
+  @media (max-width: 960px) {
+    .platform-grid {
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    }
+  }
+
+  @media (max-width: 440px) {
+    .platform-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

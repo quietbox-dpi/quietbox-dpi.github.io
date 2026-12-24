@@ -1,0 +1,165 @@
+---
+const rows = [
+  {
+    topic: 'Bağlantı rotası',
+    vpn: 'Tüm trafik başka bir ülkedeki aracı sunucudan dolaşır.',
+    quietbox: 'Trafik doğrudan hedef siteye gider, araya sunucu girmez.',
+  },
+  {
+    topic: 'Hız ve ping',
+    vpn: 'Sunucu yoğunluğuna ve uzaklığına göre hız düşer, ping artar.',
+    quietbox: 'Hattının normal hızı ve oyunlardaki pingin aynı kalır.',
+  },
+  {
+    topic: 'IP adresi ve gizlilik',
+    vpn: 'IP adresini değiştirir; ama tüm trafiğini VPN sağlayıcısına emanet edersin.',
+    quietbox: 'IP adresini değiştirmez. Gizlilik aracı değil, erişim engelini aşma aracıdır.',
+  },
+  {
+    topic: 'Maliyet ve kota',
+    vpn: 'Kararlı ve hızlı sunucular genellikle ücretli abonelik gerektirir.',
+    quietbox: 'Tamamen ücretsiz, kotasız ve açık kaynaklıdır.',
+  },
+];
+---
+
+<section class="section" id="fark">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">VPN ile farkı ne?</h2>
+      <p class="section-lead">
+        İkisi farklı işler yapar. IP adresini gizlemek istiyorsan VPN gerekir; sadece engelli sitelere hız
+        kaybetmeden girmek istiyorsan VPN fazla ağır bir çözümdür.
+      </p>
+    </div>
+
+    <div class="compare-table reveal" style="--reveal-delay: 80ms;" role="table" aria-label="VPN ve quietbox karşılaştırması">
+      <div class="compare-head" role="row">
+        <div class="col-topic" role="columnheader">Ölçüt</div>
+        <div class="col-vpn" role="columnheader">Klasik VPN</div>
+        <div class="col-qb" role="columnheader">quietbox</div>
+      </div>
+
+      {rows.map((row) => (
+        <div class="compare-row" role="row">
+          <div class="col-topic" role="cell">
+            <strong>{row.topic}</strong>
+          </div>
+          <div class="col-vpn" role="cell">
+            <span class="mobile-label">Klasik VPN</span>
+            <span>{row.vpn}</span>
+          </div>
+          <div class="col-qb" role="cell">
+            <span class="mobile-label">quietbox</span>
+            <span>{row.quietbox}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .compare-table {
+    border-radius: var(--shape-xl);
+    overflow: hidden;
+    background: var(--md-surface-container);
+    border: 1px solid color-mix(in srgb, var(--md-outline-variant) 42%, transparent);
+  }
+
+  .compare-head,
+  .compare-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.72fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .compare-head {
+    background: var(--md-surface-container-low);
+    border-bottom: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--md-on-surface-variant);
+  }
+
+  .compare-head > div,
+  .compare-row > div {
+    padding: 1.1rem 1.35rem;
+  }
+
+  .compare-head .col-qb {
+    background: color-mix(in srgb, var(--md-primary-container) 55%, var(--md-surface-container-low));
+    color: var(--md-on-primary-container);
+  }
+
+  .compare-row {
+    border-top: 1px solid color-mix(in srgb, var(--md-outline-variant) 32%, transparent);
+    transition: background-color 200ms var(--motion-standard);
+  }
+
+  .compare-row:first-of-type {
+    border-top: 0;
+  }
+
+  .compare-row:hover {
+    background: color-mix(in srgb, var(--md-surface-container-high) 55%, transparent);
+  }
+
+  .col-topic strong {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--md-on-surface);
+  }
+
+  .col-vpn {
+    font-size: 0.94rem;
+    color: var(--md-on-surface-variant);
+    line-height: 1.6;
+  }
+
+  .col-qb {
+    font-size: 0.94rem;
+    color: var(--md-on-surface);
+    background: color-mix(in srgb, var(--md-primary-container) 28%, transparent);
+    line-height: 1.6;
+  }
+
+  .mobile-label {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .compare-head {
+      display: none;
+    }
+
+    .compare-row {
+      grid-template-columns: 1fr;
+    }
+
+    .compare-row > div {
+      padding: 0.85rem 1.15rem;
+    }
+
+    .col-topic {
+      padding-bottom: 0.25rem;
+    }
+
+    .col-vpn,
+    .col-qb {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .mobile-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--md-on-surface-variant);
+    }
+
+    .col-qb .mobile-label {
+      color: var(--md-primary);
+    }
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+const items = [
+  {
+    q: 'DPI engeli nedir, paket bölme bunu nasıl aşar?',
+    a: 'İnternet servis sağlayıcıları, bağlantı kurulurken gönderilen ilk paketteki site adını (SNI / HTTP başlığı) okuyarak erişimi kesebilir. quietbox bu başlığı küçük parçalara böler veya sırasını değiştirir; hedef sunucu paketi sorunsuz birleştirirken filtre eşleşme bulamaz.',
+  },
+  {
+    q: 'Mevcut araçlardan (zapret, GoodbyeDPI vb.) farkı ne?',
+    a: 'Bu araçlar teknik kullanıcılar için harika olsa da her ISS için doğru komut satırı bayraklarını bulmak, servis dosyası yazmak ve DNS ayarlarını ayrıca yönetmek gerekiyor. quietbox, kendi Rust motorunu otomatik tarama, DNS testi ve tüm platformlarda ortak bir arayüzle birleştiriyor.',
+  },
+  {
+    q: 'quietbox beni internette anonim yapar mı?',
+    a: 'Hayır. quietbox trafiğini başka bir sunucudan geçirmez ve IP adresini gizlemez. Anonimlik veya konum değiştirme ihtiyacın varsa VPN ya da Tor kullanmalısın; quietbox yalnızca DPI engellerini hız kaybetmeden aşmak için tasarlanmıştır.',
+  },
+  {
+    q: 'Güvenli mi, arka planda ne yaptığını görebilir miyim?',
+    a: 'Evet. Çekirdek motor dahil tüm kodlar GitHub üzerinde açık kaynaklıdır. Uzak bir sunucuya veri göndermez, telemetri toplamaz; yalnızca kendi cihazındaki ağ paketleri üzerinde çalışır.',
+  },
+];
+---
+
+<section class="section section-faq" id="sss">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Sık sorulan sorular</h2>
+      <p class="section-lead">Teknik arka plan ve kapsam hakkında merak edilenler.</p>
+    </div>
+
+    <div class="faq-list">
+      {items.map((item, index) => (
+        <details class="faq-item reveal" style={`--reveal-delay: ${index * 60}ms;`}>
+          <summary class="faq-trigger" data-ripple>
+            <span>{item.q}</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="faq-content">
+            <p>{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-faq {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 780px;
+  }
+
+  .faq-item {
+    background: var(--md-surface-container);
+    border: 1px solid color-mix(in srgb, var(--md-outline-variant) 35%, transparent);
+    border-radius: var(--shape-lg);
+    overflow: hidden;
+    transition:
+      background-color 240ms var(--motion-standard),
+      border-color 240ms var(--motion-standard);
+  }
+
+  .faq-item[open] {
+    background: var(--md-surface-container-high);
+    border-color: color-mix(in srgb, var(--md-primary) 28%, transparent);
+  }
+
+  .faq-trigger {
+    position: relative;
+    overflow: hidden;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--md-on-surface);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .faq-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-trigger:focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: -3px;
+    border-radius: var(--shape-lg);
+  }
+
+  .faq-chevron {
+    flex-shrink: 0;
+    color: var(--md-primary);
+    transition: transform 340ms var(--motion-spring);
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-content {
+    padding: 0 1.4rem 1.35rem;
+  }
+
+  .faq-content p {
+    margin: 0;
+    color: var(--md-on-surface-variant);
+    font-size: 0.96rem;
+    line-height: 1.68;
+  }
+</style>
