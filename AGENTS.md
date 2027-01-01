@@ -19,8 +19,9 @@ look at the page in a browser: all three languages, dark and light, at 360px and
 
 - One page, no components and no UI framework. Don't add dependencies for small things.
 - Colours, shapes and animation timings come from the apps: `theme.slint` and `widgets.slint` in quietbox-desktop, `Motion.kt` and `PowerButton.kt` in quietbox-android. Use the colour variables at the top of `src/style.css`.
-- Animations are CSS only and stay inside the `prefers-reduced-motion: no-preference` block. Nothing may stay hidden without them.
-- Keep `cssMinify: false` and `compressHTML: true` in `astro.config.mjs`. The minifier breaks `animation-timeline`, and Astro's default drops the spaces between links.
+- Animations stay inside the `prefers-reduced-motion: no-preference` block. `src/motion.js` does only what iOS 16 can't do in CSS. Nothing may stay hidden without it.
+- Has to work on iOS 16, so no `light-dark()`, and nothing newer without a fallback. Put new selectors in a rule of their own, as older browsers drop the whole rule.
+- Keep `cssMinify: false` and `compressHTML: true` in `astro.config.mjs`. The minifier rewrites the phone layout in a way iOS 16 can't read, and Astro's default drops the spaces between links.
 
 ## Don't break
 

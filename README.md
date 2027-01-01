@@ -21,6 +21,7 @@ npm run dev
 - `src/text`: all the text, one file per language. Fixing a typo or a translation only needs this.
 - `src/pages/[...lang].astro`: the page itself, the same one for every language.
 - `src/style.css`: the looks and the animations, which follow the desktop app.
+- `src/motion.js`: the animations that older browsers can't do in CSS alone.
 - `public/app-*.webp`: screenshots of the app, dark and light, in each language.
 - `public/embed-*.png`: the pictures that chats show under a link.
 - `public/install/linux.sh`: the Linux install command downloads this, and also `public/icon.png`. Don't move them.
@@ -29,5 +30,5 @@ npm run dev
 
 - For a new release, change `version` at the top of the page. The download links follow it, but check the file sizes next to the buttons.
 - When you change a text, change it in all three languages.
-- The page has to work without JavaScript. It is only there to open the visitor's language and to switch between light and dark.
+- The page has to work without JavaScript. It is only there for the visitor's language, the light and dark button and some of the animations.
 - No cookies and no trackers, as the footer says.

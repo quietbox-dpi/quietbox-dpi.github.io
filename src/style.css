@@ -4,20 +4,20 @@
 
 :root {
   color-scheme: dark light;
-  --primary: light-dark(#186e04, #9bd48a);
-  --on-primary: light-dark(#ffffff, #16380c);
-  --secondary-container: light-dark(#d5e8ce, #3a4b34);
-  --on-secondary-container: light-dark(#0c2006, #d5e8ce);
-  --surface: light-dark(#f8faf4, #11150e);
-  --surface-container: light-dark(#ebefe9, #1c211a);
-  --surface-high: light-dark(#e6e9e3, #272b25);
-  --surface-highest: light-dark(#e0e3dd, #323630);
-  --on-surface: light-dark(#191d17, #e0e3dd);
-  --on-surface-variant: light-dark(#42493f, #c2c9be);
-  --outline: light-dark(#72796f, #8d9389);
-  --outline-variant: light-dark(#c2c9be, #42493f);
-  --error-container: light-dark(#ffdad6, #93000a);
-  --on-error-container: light-dark(#410002, #ffdad6);
+  --primary: #9bd48a;
+  --on-primary: #16380c;
+  --secondary-container: #3a4b34;
+  --on-secondary-container: #d5e8ce;
+  --surface: #11150e;
+  --surface-container: #1c211a;
+  --surface-high: #272b25;
+  --surface-highest: #323630;
+  --on-surface: #e0e3dd;
+  --on-surface-variant: #c2c9be;
+  --outline: #8d9389;
+  --outline-variant: #42493f;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
 
   --font: Roboto, system-ui, sans-serif;
   --mono: ui-monospace, monospace;
@@ -25,9 +25,48 @@
   --rail: 256px;
 }
 
+/* The light colours are here twice, as light-dark() needs iOS 17.5: for the device setting, and for the button. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --primary: #186e04;
+    --on-primary: #ffffff;
+    --secondary-container: #d5e8ce;
+    --on-secondary-container: #0c2006;
+    --surface: #f8faf4;
+    --surface-container: #ebefe9;
+    --surface-high: #e6e9e3;
+    --surface-highest: #e0e3dd;
+    --on-surface: #191d17;
+    --on-surface-variant: #42493f;
+    --outline: #72796f;
+    --outline-variant: #c2c9be;
+    --error-container: #ffdad6;
+    --on-error-container: #410002;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --primary: #186e04;
+  --on-primary: #ffffff;
+  --secondary-container: #d5e8ce;
+  --on-secondary-container: #0c2006;
+  --surface: #f8faf4;
+  --surface-container: #ebefe9;
+  --surface-high: #e6e9e3;
+  --surface-highest: #e0e3dd;
+  --on-surface: #191d17;
+  --on-surface-variant: #42493f;
+  --outline: #72796f;
+  --outline-variant: #c2c9be;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: clip; }
-body { margin: 0; overflow-x: clip; background: var(--surface); color: var(--on-surface); font: 400 1rem/1.5 var(--font); }
+/* No overflow-x here: with it on both, iOS 16 hides most of the page. */
+body { margin: 0; background: var(--surface); color: var(--on-surface); font: 400 1rem/1.5 var(--font); }
 main { width: min(100% - var(--rail) - 48px, 720px); margin-left: calc(var(--rail) + max(24px, (100% - var(--rail) - 720px) / 2)); }
 section { padding-top: 88px; }
 
@@ -53,15 +92,14 @@ nav a { display: flex; align-items: center; gap: 12px; height: 56px; padding-inl
 nav span { display: grid; }
 nav a:hover { background: color-mix(in srgb, var(--on-surface) 8%, transparent); }
 
-/* Marks the section on screen, in browsers that can do it without JavaScript. */
-nav { scroll-target-group: auto; }
 nav a, nav span { position: relative; isolation: isolate; }
 nav a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--secondary-container); opacity: 0; transform: scaleX(.4); transition: transform .3s var(--spring), opacity .2s; }
-nav a:target-current { color: var(--on-secondary-container); }
-nav a:target-current::before { opacity: 1; transform: none; }
+nav a[aria-current] { color: var(--on-secondary-container); }
+nav a[aria-current]::before { opacity: 1; transform: none; }
 nav span > * { grid-area: 1 / 1; }
-.fill, nav a:target-current svg:has(+ .fill) { display: none; }
-nav a:target-current .fill { display: block; }
+.fill { display: none; }
+nav a[aria-current] svg:has(+ .fill) { display: none; }
+nav a[aria-current] .fill { display: block; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 24px; border-radius: 20px; background: var(--primary); color: var(--on-primary); font-size: .875rem; font-weight: 500; text-decoration: none; transition: border-radius .22s var(--spring), filter .1s; }
 .btn.tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
@@ -69,8 +107,6 @@ nav a:target-current .fill { display: block; }
 .btn:active { border-radius: 8px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
 
-[data-theme="light"] { color-scheme: light; }
-[data-theme="dark"] { color-scheme: dark; }
 .top { display: flex; justify-content: flex-end; gap: 4px; height: 48px; padding-top: 8px; }
 .langs { display: flex; gap: 4px; margin: 0; }
 /* Without JavaScript there is no data-theme, and the page follows the device. */
@@ -91,7 +127,7 @@ nav a:target-current .fill { display: block; }
 .power > * { grid-area: 1 / 1; }
 .glow, .wave { opacity: 0; pointer-events: none; }
 .power input { width: 165px; height: 165px; margin: 0; opacity: 0; cursor: pointer; }
-.halo, .echo { width: 215px; height: 215px; fill: none; stroke: color-mix(in srgb, var(--outline) 30%, transparent); stroke-width: 3; pointer-events: none; transition: stroke .32s; }
+.halo, .echo { width: 215px; height: 215px; fill: none; stroke: var(--outline); stroke-opacity: .3; stroke-width: 3; pointer-events: none; transition: stroke .32s; }
 .echo { opacity: 0; }
 .knob { position: relative; display: grid; place-items: center; width: 165px; height: 165px; border: 4.4px solid var(--outline-variant); border-radius: 50%; pointer-events: none; transition: border-color .32s, transform .34s var(--spring), border-radius .3s var(--spring); }
 .knob::before { content: ""; grid-area: 1 / 1; width: 128px; height: 128px; border-radius: 50%; background: var(--surface-high); transform: scale(.93); transition: background-color .34s, transform .7s var(--spring), border-radius .32s var(--spring); }
@@ -99,7 +135,7 @@ nav a:target-current .fill { display: block; }
 .power:active .knob { transform: scale(.94); border-radius: 40%; }
 .power:active .knob::before { border-radius: 36%; }
 .power:has(:focus-visible) .knob { outline: 2px solid var(--on-surface); outline-offset: 4px; }
-.power:has(:checked) .halo { stroke: color-mix(in srgb, var(--primary) 34%, transparent); }
+.power:has(:checked) .halo { stroke: var(--primary); stroke-opacity: .34; }
 .power:has(:checked) .knob { border-color: var(--primary); }
 .power:has(:checked) .knob::before { background: var(--primary); transform: none; }
 .power:has(:checked) .knob svg { stroke: var(--on-primary); }
@@ -175,14 +211,12 @@ footer { padding: 64px 0 32px; color: var(--on-surface-variant); font-size: .75r
 
 /* The apps' animations, with the timings of Motion.kt, PowerButton.kt and widgets.slint. */
 @property --t { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --seen { syntax: "<integer>"; inherits: true; initial-value: 0; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   :root { interpolate-size: allow-keywords; }
 
   /* Everything rises into place: at once in the first screen, further down once it is
-     scrolled to. Scrolling only flips --seen on the parent, and the children then move in their own time. */
+     scrolled to. motion.js marks what is on screen with .seen, and the rest then moves in its own time. */
   @keyframes rise { from { opacity: 0; translate: 0 36px; scale: .94; } }
   .hero > *, .demo .tile { animation: rise .46s var(--spring) backwards; }
   .state { animation-delay: .07s; }
@@ -191,24 +225,14 @@ footer { padding: 64px 0 32px; color: var(--on-surface-variant); font-size: .75r
   .hero h1 { animation-delay: .14s; }
   .lead { animation-delay: .15s; }
   .hero .actions { animation-delay: .17s; }
-  @supports (animation-timeline: view()) {
-    @keyframes seen { from { --seen: 0; } to { --seen: 1; } }
-    section:not(.hero), section:not(.hero) > .tiles {
-      animation: seen steps(1) both;
-      animation-timeline: view(block auto var(--bottom-bar, 0px));
-      animation-range: entry 100px entry 101px;
-    }
-    section:not(.hero) > :not(.tiles), section:not(.hero) > .tiles > .tile {
-      opacity: var(--seen);
-      translate: 0 calc((1 - var(--seen)) * 36px);
-      scale: calc(.94 + .06 * var(--seen));
-      transition: opacity .3s var(--wait, 0s), translate .46s var(--spring) var(--wait, 0s), scale .46s var(--spring) var(--wait, 0s),
-        border-radius .26s var(--spring), transform .22s var(--spring), background-color .2s;
-    }
-    .tile:nth-child(2) { --wait: .05s; }
-    .tile:nth-child(3) { --wait: .1s; }
-    .tile:nth-child(n + 4) { --wait: .15s; }
+  .reveal section:not(.hero) > :not(.tiles), .reveal section:not(.hero) > .tiles > .tile {
+    transition: opacity .3s var(--wait, 0s), translate .46s var(--spring) var(--wait, 0s), scale .46s var(--spring) var(--wait, 0s),
+      border-radius .26s var(--spring), transform .22s var(--spring), background-color .2s;
   }
+  .reveal section:not(.hero):not(.seen) > :not(.tiles), .reveal section:not(.hero) > .tiles:not(.seen) > .tile { opacity: 0; translate: 0 36px; scale: .94; }
+  .tile:nth-child(2) { --wait: .05s; }
+  .tile:nth-child(3) { --wait: .1s; }
+  .tile:nth-child(n + 4) { --wait: .15s; }
 
   /* Power button: waves burst out when it turns on and fall back in when it turns off. */
   .wave, .glow { --t: 0; transition: --t .62s ease-in-out calc(var(--i, 0) * .06s); }
@@ -222,7 +246,7 @@ footer { padding: 64px 0 32px; color: var(--on-surface-variant); font-size: .75r
   .glow { width: 215px; height: 215px; border-radius: 50%; background: radial-gradient(closest-side, var(--primary), transparent); opacity: calc(min(1, var(--t) * 20) * .5 * (1 - var(--t))); transform: scale(calc(.8 + 3 * var(--t))); }
   .halo { animation: turn 26s linear infinite paused; }
   .power:has(:checked) .halo { animation-play-state: running; }
-  .power:has(:checked) .echo { stroke: var(--primary); animation: echo 4.8s linear 1.5s infinite; }
+  .power:has(:checked) .echo { stroke: var(--primary); stroke-opacity: 1; animation: echo 4.8s linear 1.5s infinite; }
   .power:has(:checked) .knob { animation: kick .8s ease-in-out; }
   @keyframes turn { to { transform: rotate(1turn); } }
   @keyframes echo { from { opacity: .3; transform: none; } 45%, to { opacity: 0; transform: scale(1.75); } }
@@ -237,49 +261,36 @@ footer { padding: 64px 0 32px; color: var(--on-surface-variant); font-size: .75r
   .pill { animation: pop .42s cubic-bezier(.34, 1.9, .64, 1) backwards; animation-delay: calc(var(--n) * .06s); }
 
   /* Setup runs by itself once it is on screen. */
-  @supports (animation-timeline: view()) {
-    .done {
-      opacity: var(--seen); scale: max(.01, var(--seen)); rotate: calc((var(--seen) - 1) * 180deg);
-      transition: .42s cubic-bezier(.34, 1.9, .64, 1) var(--at); transition-property: opacity, scale, rotate;
-    }
-    /* --p runs from 0 to 1 while a step is busy, and everything in the step follows from it. */
-    .steps .tile:nth-child(1) { --at: 1.3s; --for: .7s; }
-    .steps .tile:nth-child(2) { --at: 2.1s; --for: .8s; }
-    .steps .tile:nth-child(3) { --at: 5.1s; --for: 3s; }
-    .steps .tile:nth-child(4) { --at: 5.8s; --for: .7s; }
-    .mark, .steps .text {
-      --p: var(--seen);
-      --busy: clamp(0, 12 * min(var(--p), 1 - var(--p)), 1);
-      transition: --p var(--for) linear calc(var(--at) - var(--for));
-    }
-    .number { opacity: calc(1 - 12 * var(--p)); }
-    .name { font-weight: calc(400 + 100 * var(--busy)); }
-    .spinner {
-      --s: calc(var(--p) * var(--for) / 1s);
-      position: absolute; inset: 0; display: block; overflow: visible; fill: none; stroke-width: 10; stroke-linecap: round;
-      opacity: var(--busy); scale: max(.01, var(--busy)); rotate: calc(var(--s) * 240deg);
-    }
-    .spinner circle { stroke: var(--secondary-container); }
-    .spinner path { stroke: var(--primary); stroke-dasharray: calc(.4 + .25 * sin(var(--s) * 2rad)) 1; }
-    /* The bar opens below the name, and closes when the step is done. */
-    .bar { container-type: inline-size; position: relative; display: block; height: calc(20px * var(--busy)); overflow: clip; opacity: var(--busy); }
-    .bar svg { --calm: clamp(0, 20 * (min(var(--p), 1 - var(--p)) - .05), 1); }
-    .bar svg { position: absolute; inset: 4px 0 auto; width: 100%; height: 12px; overflow: visible; }
-    .bar path {
-      --long: calc(1 + .0534 * var(--calm) * var(--calm));
-      fill: none; stroke: var(--primary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
-      transform: translate(calc(2px + 120px * var(--p)), 6px) scaleY(max(.02, var(--calm))); vector-effect: non-scaling-stroke;
-      stroke-dasharray: 0 calc(120px * (1 - var(--p)) * var(--long)) calc((4px + (100cqi - 12px) * var(--p)) * var(--long)) 9999px;
-    }
-    .bar::after {
-      content: ""; position: absolute; top: 8px; right: 0; height: 4px; left: calc(12px + (100cqi - 12px) * var(--p)); border-radius: 2px;
-      background: radial-gradient(circle at calc(100% - 2px) 50%, var(--primary) 2px, transparent 2.4px) var(--secondary-container);
-    }
+  .done { scale: .01; rotate: -180deg; }
+  .finished .done { opacity: 1; scale: 1; rotate: 0deg; transition: .42s cubic-bezier(.34, 1.9, .64, 1); transition-property: opacity, scale, rotate; }
+  /* motion.js runs --p from 0 to 1 while a step is busy, and --s is the seconds since. --w is the width of the bar. Everything in the step follows from them. */
+  .steps .tile { --p: 0; --s: 0; --w: 0px; --busy: clamp(0, 12 * min(var(--p), 1 - var(--p)), 1); }
+  .number { opacity: calc(1 - 12 * var(--p)); }
+  .name { font-weight: calc(400 + 100 * var(--busy)); }
+  .spinner {
+    position: absolute; inset: 0; display: block; overflow: visible; fill: none; stroke-width: 10; stroke-linecap: round;
+    opacity: var(--busy); scale: max(.01, var(--busy)); rotate: calc(var(--s) * 240deg);
+  }
+  .spinner circle { stroke: var(--secondary-container); }
+  .spinner path { stroke: var(--primary); stroke-dasharray: calc(.4 + .25 * sin(var(--s) * 2rad)) 1; }
+  /* The bar opens below the name, and closes when the step is done. */
+  .bar { position: relative; display: block; height: calc(20px * var(--busy)); overflow: clip; opacity: var(--busy); }
+  .bar svg { --calm: clamp(0, 20 * (min(var(--p), 1 - var(--p)) - .05), 1); }
+  .bar svg { position: absolute; inset: 4px 0 auto; width: 100%; height: 12px; overflow: visible; }
+  .bar path {
+    --long: calc(1 + .0534 * var(--calm) * var(--calm));
+    fill: none; stroke: var(--primary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+    transform: translate(calc(2px + 120px * var(--p)), 6px) scaleY(max(.02, var(--calm))); vector-effect: non-scaling-stroke;
+    stroke-dasharray: 0 calc(120px * (1 - var(--p)) * var(--long)) calc((4px + (var(--w) - 12px) * var(--p)) * var(--long)) 9999px;
+  }
+  .bar::after {
+    content: ""; position: absolute; top: 8px; right: 0; height: 4px; left: calc(12px + (var(--w) - 12px) * var(--p)); border-radius: 2px;
+    background: radial-gradient(circle at calc(100% - 2px) 50%, var(--primary) 2px, transparent 2.4px) var(--secondary-container);
   }
 
   /* Menu icons swing like a pushed spring when their section opens. */
-  nav a:target-current svg { animation: swing 1s ease-in-out; }
-  nav a:first-of-type:target-current svg { animation-name: hop; }
+  nav a[aria-current] svg { animation: swing 1s ease-in-out; }
+  nav a:first-of-type[aria-current] svg { animation-name: hop; }
   @keyframes swing { 10% { rotate: 17deg; } 31% { rotate: -5deg; } 52% { rotate: 1.5deg; } }
   @keyframes hop { 10% { translate: 0 -5px; } 31% { translate: 0 1.5px; } 52% { translate: 0 -.5px; } }
 
@@ -292,6 +303,8 @@ footer { padding: 64px 0 32px; color: var(--on-surface-variant); font-size: .75r
   :is(.btn, .links a, summary):active::after { opacity: .14; transform: scale(1.2); transition: opacity .06s, transform .38s ease-out; }
 
   /* Answers unfold. */
+  details { overflow: clip; }
+  details.closing summary svg { transform: none; }
   details::details-content { height: 0; overflow: clip; opacity: 0; transition: height .3s cubic-bezier(.2, 0, 0, 1), opacity .3s, content-visibility .3s allow-discrete; }
   details[open]::details-content { height: auto; opacity: 1; }
 }

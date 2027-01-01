@@ -21,6 +21,7 @@ npm run dev
 - `src/text`: bütün metinler, her dil için bir dosya. Yazım veya çeviri hatası düzeltmek için yalnızca burası yeter.
 - `src/pages/[...lang].astro`: sayfanın kendisi, bütün dillerde aynı.
 - `src/style.css`: görünüm ve animasyonlar; masaüstü uygulamasını izler.
+- `src/motion.js`: eski tarayıcıların yalnızca CSS ile yapamadığı animasyonlar.
 - `public/app-*.webp`: uygulamanın her dilde koyu ve açık ekran görüntüleri.
 - `public/embed-*.png`: sohbet uygulamalarının bağlantının altında gösterdiği resimler.
 - `public/install/linux.sh`: Linux kurulum komutu bunu ve `public/icon.png` dosyasını indirir. Yerlerini değiştirmeyin.
@@ -29,5 +30,5 @@ npm run dev
 
 - Yeni sürümde sayfanın başındaki `version` değerini değiştirin. İndirme bağlantıları onu izler, ama düğmelerin yanındaki dosya boyutlarını da kontrol edin.
 - Bir metni değiştirdiğinizde üç dilde de değiştirin.
-- Sayfa JavaScript olmadan da çalışmalı. JavaScript yalnızca ziyaretçinin dilini açar ve açık ile koyu tema arasında geçiş yapar.
+- Sayfa JavaScript olmadan da çalışmalı. JavaScript yalnızca ziyaretçinin dili, açık/koyu tema düğmesi ve bazı animasyonlar için var.
 - Sayfanın altında yazdığı gibi, çerez ve takipçi yok.
