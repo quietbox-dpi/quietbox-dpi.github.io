@@ -58,12 +58,15 @@ const wave = 'M' + Array.from({ length: 300 }, (_, i) => `${i * 3 - 120} ${(3 * 
   const want = localStorage.lang ?? navigator.languages.map((l) => l.slice(0, 2)).find((l) => ['tr', 'en', 'ru'].includes(l)) ?? 'en';
   if (['en', 'ru'].includes(want) && !/bot/i.test(navigator.userAgent)) location.replace(`/${want}/${location.hash}`);
 </script>}
+<meta name="theme-color" content="#f8faf4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11150e" media="(prefers-color-scheme: dark)">
 <script is:inline>
   // Follows the device until the visitor picks the other one
   const deviceDark = matchMedia('(prefers-color-scheme: dark)');
   const deviceTheme = () => deviceDark.matches ? 'dark' : 'light';
   function showTheme() {
     const theme = document.documentElement.dataset.theme = localStorage.theme ?? deviceTheme();
+    document.querySelectorAll('[name="theme-color"]').forEach((bar) => { bar.content = theme === 'light' ? '#f8faf4' : '#11150e'; });
     const lightShot = document.querySelector('picture source');
     if (lightShot) lightShot.media = theme === 'light' ? 'all' : 'not all';
   }
@@ -76,6 +79,7 @@ const wave = 'M' + Array.from({ length: 300 }, (_, i) => `${i * 3 - 120} ${(3 * 
   deviceDark.addEventListener('change', showTheme);
   showTheme();
 </script>
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="quietbox">
 <meta property="og:title" content={t.h1}>
@@ -89,6 +93,7 @@ const wave = 'M' + Array.from({ length: 300 }, (_, i) => `${i * 3 - 120} ${(3 * 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/roboto-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/roboto-regular.woff2" as="font" type="font/woff2" crossorigin>
 </head>
