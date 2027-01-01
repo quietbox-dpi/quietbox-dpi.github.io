@@ -1,0 +1,234 @@
+---
+import '../style.css';
+import Home from '../icons/home.svg';
+import HomeFill from '../icons/home_fill.svg';
+import Tune from '../icons/tune.svg';
+import Download from '../icons/download.svg';
+import Help from '../icons/help.svg';
+import HelpFill from '../icons/help_fill.svg';
+import Check from '../icons/check.svg';
+import Close from '../icons/close.svg';
+import More from '../icons/expand_more.svg';
+import Right from '../icons/chevron_right.svg';
+import Desktop from '../icons/desktop_windows.svg';
+import Android from '../icons/android.svg';
+import Terminal from '../icons/terminal.svg';
+import Ios from '../icons/ios.svg';
+import Bug from '../icons/bug_report.svg';
+import Add from '../icons/add_circle.svg';
+import Sun from '../icons/light_mode.svg';
+import Moon from '../icons/dark_mode.svg';
+import Code from '../icons/code.svg';
+import en from '../text/en.js';
+import tr from '../text/tr.js';
+import ru from '../text/ru.js';
+
+// Turkish has no folder, so the addresses stay the ones the site already had
+const languages = [['tr', 'Türkçe', '/', tr], ['en', 'English', '/en/', en], ['ru', 'Русский', '/ru/', ru]];
+export const getStaticPaths = () => [{ params: { lang: undefined } }, { params: { lang: 'en' } }, { params: { lang: 'ru' } }];
+const lang = Astro.params.lang ?? 'tr';
+const t = languages.find(([code]) => code === lang)[3];
+
+// shortcut: change this on each release, fetch it from GitHub at build time if that gets old
+const version = 'v0.3-testing';
+const repo = 'https://github.com/quietbox-dpi/quietbox';
+
+const halo = 'M100 12 C112 12 119 20 130 23 C141 26 151 22 160 30 C169 38 167 49 173 59 C179 69 189 74 189 86 C189 98 181 106 181 118 C181 130 187 140 180 150 C173 160 162 160 153 168 C144 176 140 187 128 189 C116 191 107 183 95 184 C83 185 73 192 62 187 C51 182 49 171 40 163 C31 155 20 153 16 141 C12 129 19 120 17 108 C15 96 8 87 12 75 C16 63 27 60 34 50 C41 40 42 29 53 23 C64 17 74 22 85 18 C92 15 95 12 100 12 Z';
+
+// Shape.cookie and Shape.wave of the app (shape.rs): a wavy circle on a 100 grid, and a wave around y = 0
+const cookie = (depth) => 'M' + Array.from({ length: 120 }, (_, i) => {
+  const a = (i / 120) * 2 * Math.PI;
+  const r = 50 * (1 - depth * (1 - Math.cos(9 * a)) / 2);
+  return `${(50 + r * Math.sin(a)).toFixed(1)} ${(50 - r * Math.cos(a)).toFixed(1)}`;
+}).join('L') + 'Z';
+// starts 120px early, as it moves that far while the bar fills
+const wave = 'M' + Array.from({ length: 300 }, (_, i) => `${i * 3 - 120} ${(3 * Math.sin((i * 3 * Math.PI) / 20)).toFixed(2)}`).join('L');
+
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{t.title}</title>
+<meta name="description" content={t.description}>
+{languages.map(([code, , path]) => <link rel="alternate" hreflang={code} href={new URL(path, Astro.site)} />)}
+{lang === 'tr' && <script is:inline>
+  // Opens the visitor's language, or the one they picked last. Search engines stay, or they would drop the Turkish page.
+  const want = localStorage.lang ?? navigator.languages.map((l) => l.slice(0, 2)).find((l) => ['tr', 'en', 'ru'].includes(l)) ?? 'en';
+  if (['en', 'ru'].includes(want) && !/bot/i.test(navigator.userAgent)) location.replace(`/${want}/${location.hash}`);
+</script>}
+<script is:inline>
+  // Follows the device until the visitor picks the other one
+  const deviceDark = matchMedia('(prefers-color-scheme: dark)');
+  const deviceTheme = () => deviceDark.matches ? 'dark' : 'light';
+  function showTheme() {
+    const theme = document.documentElement.dataset.theme = localStorage.theme ?? deviceTheme();
+    const lightShot = document.querySelector('picture source');
+    if (lightShot) lightShot.media = theme === 'light' ? 'all' : 'not all';
+  }
+  function switchTheme() {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    if (next === deviceTheme()) localStorage.removeItem('theme');
+    else localStorage.theme = next;
+    showTheme();
+  }
+  deviceDark.addEventListener('change', showTheme);
+  showTheme();
+</script>
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="/icon.png">
+<link rel="preload" href="/roboto-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/roboto-regular.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">{t.skip}</a>
+
+<nav aria-label={t.menu}>
+  <p class="brand">quietbox</p>
+  <a href="#home"><span><Home /><HomeFill class="fill" /></span>{t.nav[0]}</a>
+  <a href="#how"><span><Tune /></span>{t.nav[1]}</a>
+  <a href="#download"><span><Download /></span>{t.nav[2]}</a>
+  <a href="#questions"><span><Help /><HelpFill class="fill" /></span>{t.nav[3]}</a>
+</nav>
+
+<main id="main">
+
+<div class="top">
+<p class="langs" role="group" aria-label={t.language}>
+  {languages.map(([code, name, path]) => <a href={path} lang={code} hreflang={code} aria-current={code === lang ? 'page' : undefined} onclick={`localStorage.lang = '${code}'`}>{name}</a>)}
+</p>
+<button class="theme" type="button" aria-label={t.theme} title={t.theme} onclick="switchTheme()"><Sun /><Moon /></button>
+</div>
+
+<section id="home" class="hero">
+  <label class="power">
+    <input type="checkbox" role="switch" aria-label={t.power}>
+    <span class="glow"></span>
+    {[0, 1, 2].map((i) => <svg class="wave" style={`--i:${i}`} viewBox="0 0 200 200" aria-hidden="true"><path d={halo} /></svg>)}
+    <svg class="echo" viewBox="0 0 200 200" aria-hidden="true"><path d={halo} /></svg>
+    <svg class="halo" viewBox="0 0 200 200" aria-hidden="true"><path d={halo} /></svg>
+    <span class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0" /></svg></span>
+  </label>
+  <p class="state off"><b>{t.off[0]}</b> {t.off[1]}</p>
+  <p class="state on"><b>{t.on[0]}</b> {t.on[1]}</p>
+
+  <ul class="tiles demo" aria-label={t.examples}>
+    {['discord.com', 'roblox.com', 'pastebin.com'].map((site, n) => (
+      <li class="tile" style={`--n:${n}`}><span class="text">{site}</span><span class="pill bad">{t.blocked}</span><span class="pill good">{t.reachable}</span></li>
+    ))}
+  </ul>
+
+  <h1>{t.h1}</h1>
+  <p class="lead">{t.lead}</p>
+  <p class="actions">
+    <a class="btn" href="#download">{t.nav[2]}</a>
+    <a class="btn tonal" href="https://github.com/quietbox-dpi">{t.seeCode}</a>
+  </p>
+</section>
+
+<section id="how">
+  <h2>{t.nav[1]}</h2>
+  {t.how.map((text) => <p>{text}</p>)}
+
+  <h3>{t.setup}</h3>
+  <ol class="tiles steps">
+    {t.steps.map(([name, text], i) => (
+      <li class="tile">
+        <span class="mark" aria-hidden="true"><span class="number">{i + 1}</span><svg class="spinner" viewBox="-5 -5 110 110"><circle cx="50" cy="50" r="50" /><path d={cookie(0.16)} pathLength="1" /></svg><span class="done"><svg viewBox="0 0 100 100"><path d={cookie(0.12)} /></svg><Check /></span></span>
+        <div class="text"><span class="name">{name}</span>{i === 2 && <div class="bar" aria-hidden="true"><svg><path d={wave} /></svg></div>}<p>{text}</p></div>
+      </li>
+    ))}
+  </ol>
+
+  <h3>{t.get}</h3>
+  <picture>
+    <source srcset={`/app-${lang}-light.webp`} media="(prefers-color-scheme: light)">
+    <img class="shot" src={`/app-${lang}-dark.webp`} width="2000" height="1360" loading="lazy" alt={t.shot}>
+  </picture>
+  <script is:inline>showTheme()</script>
+</section>
+
+<section>
+  <h2>{t.expect}</h2>
+  <h3>{t.can}</h3>
+  <ul class="tiles">
+    {t.canList.map((text) => <li class="tile"><Check /><span class="text">{text}</span></li>)}
+  </ul>
+  <h3>{t.cant}</h3>
+  <ul class="tiles cant">
+    {t.cantList.map((text) => <li class="tile"><Close /><span class="text">{text}</span></li>)}
+  </ul>
+  <p class="after" set:html={t.tested} />
+</section>
+
+<section id="download">
+  <h2>{t.nav[2]}</h2>
+  <p>{t.version(version.split('-')[0])}</p>
+  <ul class="tiles get">
+    <li class="tile"><Desktop />
+      <div class="text"><h3>Windows</h3>
+        <p set:html={t.windows} />
+        <p class="actions"><a class="btn" href={`${repo}-desktop/releases/download/${version}/quietbox-windows-x86_64-${version}.zip`}>{t.windowsButton}</a> <small>zip, 15 MB</small></p>
+      </div>
+    </li>
+    <li class="tile"><Android />
+      <div class="text"><h3>Android</h3>
+        <p>{t.android}</p>
+        <p class="actions"><a class="btn" href={`${repo}-android/releases/download/${version}/quietbox-android-${version}.apk`}>{t.androidButton}</a> <small>apk, 22 MB</small></p>
+      </div>
+    </li>
+    <li class="tile"><Terminal />
+      <div class="text"><h3>Linux</h3>
+        <p>{t.linux}</p>
+        <pre tabindex="0"><code>curl -fsSL 'https://quietbox-dpi.github.io/install/linux.sh' | bash</code></pre>
+        <p>{t.packages}
+          {[[t.deb, 'deb'], [t.rpm, 'rpm'], ['Arch', 'pkg.tar.zst'], ['Alpine', 'apk'], ['Flatpak', 'flatpak']].map(([name, type], i) => (
+            <Fragment>{i > 0 && ', '}<a href={`${repo}-desktop/releases/download/${version}/quietbox-linux-x86_64-${version}.${type}`}>{name}</a></Fragment>
+          ))}.
+          <Fragment set:html={t.nixos} /></p>
+      </div>
+    </li>
+    <li class="tile"><Ios width="24" height="24" />
+      <div class="text"><h3>iOS</h3>
+        <p set:html={t.ios} />
+        <p class="actions">
+          <a class="btn" href={`${repo}-ios/releases/download/${version}/quietbox-local-proxy.ipa`}>{t.iosFree}</a>
+          <a class="btn tonal" href={`${repo}-ios/releases/download/${version}/quietbox-paid.ipa`}>{t.iosPaid}</a>
+        </p>
+      </div>
+    </li>
+  </ul>
+  <p class="after" set:html={t.older} />
+</section>
+
+<section id="questions">
+  <h2>{t.nav[3]}</h2>
+  <div class="tiles">
+    {t.questions.map(([q, a]) => (
+      <details class="tile"><summary><span class="text">{q}</span><More /></summary><p set:html={a} /></details>
+    ))}
+  </div>
+</section>
+
+<section>
+  <h2>{t.open}</h2>
+  <p set:html={t.about} />
+  <h3>{t.help}</h3>
+  <ul class="tiles links">
+    <li class="tile"><a href={`${repo}-desktop/issues`}><Bug /><span class="text">{t.report[0]}<small>{t.report[1]}</small></span><Right /></a></li>
+    <li class="tile"><a href={`${repo}-common`}><Add /><span class="text">{t.suggest[0]}<small>{t.suggest[1]}</small></span><Right /></a></li>
+  </ul>
+  <h3>{t.code}</h3>
+  <ul class="tiles links">
+    <li class="tile"><a href={`${repo}-core`}><Code /><span class="text">{t.engine[0]}<small>{t.engine[1]}</small></span><Right /></a></li>
+    <li class="tile"><a href={`${repo}-desktop`}><Desktop /><span class="text">{t.apps[0]}</span><Right /></a></li>
+    <li class="tile"><a href={`${repo}-android`}><Android /><span class="text">{t.apps[1]}</span><Right /></a></li>
+    <li class="tile"><a href={`${repo}-ios`}><Ios width="24" height="24" /><span class="text">{t.apps[2]}</span><Right /></a></li>
+  </ul>
+</section>
+
+<footer>{t.footer}</footer>
+</main>
+</body>
+</html>
