@@ -41,7 +41,7 @@ export default {
   ],
   cant: 'Yapamadıkları',
   cantList: ['IP adresine göre engellenen siteleri açamaz', 'IP adresini gizlemez', 'Her sağlayıcıda çalışacağına söz veremez'],
-  tested: 'Kurulum Discord, Roblox, Wattpad, Pastebin, Gofile, Bitly ve pages.dev sitelerini test eder; hepsi Türkiye\'de engelli. Liste <a href="https://github.com/quietbox-dpi/quietbox-common/blob/HEAD/sites.toml">küçük bir metin dosyası</a>, sen de site önerebilirsin.',
+  tested: 'Kurulum Discord, Roblox, Wattpad, Pastebin, Gofile, Bitly ve Cloudflare Pages sitelerini test eder; hepsi Türkiye\'de engelli. Liste <a href="https://github.com/quietbox-dpi/quietbox-common/blob/HEAD/sites.toml">küçük bir metin dosyası</a>, sen de site önerebilirsin.',
   version: (v) => `Bu ${v}, bir test sürümü. Çalışıyor ama bazı pürüzleri olabilir. Birine rastlarsan lütfen bize yaz.`,
   windows: "Zip'i bir klasöre çıkarıp <code>quietbox.exe</code> dosyasını aç. Kurulum sırasında yönetici izni ister.",
   windowsButton: 'Windows için indir',

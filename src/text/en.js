@@ -41,7 +41,7 @@ export default {
   ],
   cant: "It can't",
   cantList: ['Open sites that are blocked by IP address', 'Hide your IP address', 'Promise to work on every provider'],
-  tested: 'Setup tests Discord, Roblox, Wattpad, Pastebin, Gofile, Bitly and pages.dev, all blocked in Turkey. The list is <a href="https://github.com/quietbox-dpi/quietbox-common/blob/HEAD/sites.toml">one small text file</a>, and you can suggest more.',
+  tested: 'Setup tests Discord, Roblox, Wattpad, Pastebin, Gofile, Bitly and Cloudflare Pages, all blocked in Turkey. The list is <a href="https://github.com/quietbox-dpi/quietbox-common/blob/HEAD/sites.toml">one small text file</a>, and you can suggest more.',
   version: (v) => `This is ${v}, a test version. It works, but expect some rough edges, and please tell us when you hit one.`,
   windows: 'Unzip it into a folder and open <code>quietbox.exe</code>. It asks for administrator permission during setup.',
   windowsButton: 'Download for Windows',
