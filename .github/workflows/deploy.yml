@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *' # for new releases of the apps
 
 permissions:
   contents: read
@@ -11,20 +13,35 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # the hourly look must not take the place of a waiting push, as it may end without publishing
+  group: ${{ github.event_name == 'schedule' && 'look' || 'pages' }}
   cancel-in-progress: false
+
+env:
+  GITHUB_TOKEN: ${{ github.token }} # src/latest.js reads the releases, which GitHub limits without it
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.look.outputs.changed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Look for new releases
+        id: look
+        run: |
+          node --input-type=module -e "import latest from './src/latest.js'; (await import('node:fs')).writeFileSync('new.json', JSON.stringify(latest))"
+          curl -fsS "https://quietbox-dpi.github.io/latest.json?$GITHUB_RUN_ID" -o old.json || true
+          if [ "$GITHUB_EVENT_NAME" != schedule ] || ! cmp new.json old.json; then echo changed=true >> "$GITHUB_OUTPUT"; fi
+          rm -f new.json old.json
       - name: Install, build, and upload site
+        if: steps.look.outputs.changed
         uses: withastro/action@v6
 
   deploy:
     needs: build
+    if: needs.build.outputs.changed
     runs-on: ubuntu-latest
     environment:
       name: github-pages

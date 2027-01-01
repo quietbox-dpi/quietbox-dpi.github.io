@@ -22,6 +22,7 @@ import Code from '../icons/code.svg';
 import en from '../text/en.js';
 import tr from '../text/tr.js';
 import ru from '../text/ru.js';
+import latest, { file } from '../latest.js';
 
 // Turkish has no folder, so the addresses stay the ones the site already had
 const languages = [['tr', 'Türkçe', '/', tr], ['en', 'English', '/en/', en], ['ru', 'Русский', '/ru/', ru]];
@@ -29,8 +30,6 @@ export const getStaticPaths = () => [{ params: { lang: undefined } }, { params: 
 const lang = Astro.params.lang ?? 'tr';
 const t = languages.find(([code]) => code === lang)[3];
 
-// shortcut: change this on each release, fetch it from GitHub at build time if that gets old
-const version = 'v0.3-testing';
 const repo = 'https://github.com/quietbox-dpi/quietbox';
 
 const halo = 'M100 12 C112 12 119 20 130 23 C141 26 151 22 160 30 C169 38 167 49 173 59 C179 69 189 74 189 86 C189 98 181 106 181 118 C181 130 187 140 180 150 C173 160 162 160 153 168 C144 176 140 187 128 189 C116 191 107 183 95 184 C83 185 73 192 62 187 C51 182 49 171 40 163 C31 155 20 153 16 141 C12 129 19 120 17 108 C15 96 8 87 12 75 C16 63 27 60 34 50 C41 40 42 29 53 23 C64 17 74 22 85 18 C92 15 95 12 100 12 Z';
@@ -180,18 +179,18 @@ const wave = 'M' + Array.from({ length: 300 }, (_, i) => `${i * 3 - 120} ${(3 * 
 
 <section id="download">
   <h2>{t.nav[2]}</h2>
-  <p>{t.version(version.split('-')[0])}</p>
+  <p>{t.version(latest.desktop.version.split('-')[0])}</p>
   <ul class="tiles get">
     <li class="tile"><Desktop />
       <div class="text"><h3>Windows</h3>
         <p set:html={t.windows} />
-        <p class="actions"><a class="btn" href={`${repo}-desktop/releases/download/${version}/quietbox-windows-x86_64-${version}.zip`}>{t.windowsButton}</a> <small>zip, 15 MB</small></p>
+        <p class="actions"><a class="btn" href={file('desktop', '.zip').href}>{t.windowsButton}</a> <small>zip, {file('desktop', '.zip').size}</small></p>
       </div>
     </li>
     <li class="tile"><Android />
       <div class="text"><h3>Android</h3>
         <p>{t.android}</p>
-        <p class="actions"><a class="btn" href={`${repo}-android/releases/download/${version}/quietbox-android-${version}.apk`}>{t.androidButton}</a> <small>apk, 22 MB</small></p>
+        <p class="actions"><a class="btn" href={file('android', '.apk').href}>{t.androidButton}</a> <small>apk, {file('android', '.apk').size}</small></p>
       </div>
     </li>
     <li class="tile"><Terminal />
@@ -200,7 +199,7 @@ const wave = 'M' + Array.from({ length: 300 }, (_, i) => `${i * 3 - 120} ${(3 * 
         <pre tabindex="0"><code>curl -fsSL 'https://quietbox-dpi.github.io/install/linux.sh' | bash</code></pre>
         <p>{t.packages}
           {[[t.deb, 'deb'], [t.rpm, 'rpm'], ['Arch', 'pkg.tar.zst'], ['Alpine', 'apk'], ['Flatpak', 'flatpak']].map(([name, type], i) => (
-            <Fragment>{i > 0 && ', '}<a href={`${repo}-desktop/releases/download/${version}/quietbox-linux-x86_64-${version}.${type}`}>{name}</a></Fragment>
+            <Fragment>{i > 0 && ', '}<a href={file('desktop', `.${type}`).href}>{name}</a></Fragment>
           ))}.
           <Fragment set:html={t.nixos} /></p>
       </div>
@@ -209,8 +208,8 @@ const wave = 'M' + Array.from({ length: 300 }, (_, i) => `${i * 3 - 120} ${(3 * 
       <div class="text"><h3>iOS</h3>
         <p set:html={t.ios} />
         <p class="actions">
-          <a class="btn" href={`${repo}-ios/releases/download/${version}/quietbox-local-proxy.ipa`}>{t.iosFree}</a>
-          <a class="btn tonal" href={`${repo}-ios/releases/download/${version}/quietbox-paid.ipa`}>{t.iosPaid}</a>
+          <a class="btn" href={file('ios', 'local-proxy.ipa').href}>{t.iosFree}</a>
+          <a class="btn tonal" href={file('ios', 'paid.ipa').href}>{t.iosPaid}</a>
         </p>
       </div>
     </li>

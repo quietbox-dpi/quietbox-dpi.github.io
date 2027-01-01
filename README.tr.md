@@ -20,6 +20,7 @@ npm run dev
 
 - `src/text`: bütün metinler, her dil için bir dosya. Yazım veya çeviri hatası düzeltmek için yalnızca burası yeter.
 - `src/pages/[...lang].astro`: sayfanın kendisi, bütün dillerde aynı.
+- `src/latest.js`: her uygulamanın en yeni sürümünü ve yeniliklerini GitHub sürümlerinden okur.
 - `src/style.css`: görünüm ve animasyonlar; masaüstü uygulamasını izler.
 - `src/motion.js`: eski tarayıcıların yalnızca CSS ile yapamadığı animasyonlar.
 - `public/app-*.webp`: uygulamanın her dilde koyu ve açık ekran görüntüleri.
@@ -28,7 +29,7 @@ npm run dev
 
 ## Bilmeniz gerekenler
 
-- Yeni sürümde sayfanın başındaki `version` değerini değiştirin. İndirme bağlantıları onu izler, ama düğmelerin yanındaki dosya boyutlarını da kontrol edin.
+- Yeni sürüm için burada bir şey değiştirmeniz gerekmez. Site her saat üç uygulamanın GitHub sürümlerine bakar; indirme düğmelerini ve uygulamaların yeni sürümü haber vermek için okuduğu `/latest.json` dosyasını günceller. Bir sürüm, notlarında yenilikler [AGENTS.md](AGENTS.md#release-notes) dosyasındaki düzende yazılınca sayılır. Saati beklememek için **Actions** altında **Deploy to GitHub Pages**'i başlatın. Bu depoda 60 gün hiçbir şey değişmezse GitHub saatlik bakışı durdurur; oradan yeniden açın.
 - Bir metni değiştirdiğinizde üç dilde de değiştirin.
 - Sayfa JavaScript olmadan da çalışmalı. JavaScript yalnızca ziyaretçinin dili, açık/koyu tema düğmesi ve bazı animasyonlar için var.
 - Sayfanın altında yazdığı gibi, çerez ve takipçi yok.

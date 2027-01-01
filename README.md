@@ -20,6 +20,7 @@ npm run dev
 
 - `src/text`: all the text, one file per language. Fixing a typo or a translation only needs this.
 - `src/pages/[...lang].astro`: the page itself, the same one for every language.
+- `src/latest.js`: reads the newest version of each app and what is new in it from its GitHub releases.
 - `src/style.css`: the looks and the animations, which follow the desktop app.
 - `src/motion.js`: the animations that older browsers can't do in CSS alone.
 - `public/app-*.webp`: screenshots of the app, dark and light, in each language.
@@ -28,7 +29,7 @@ npm run dev
 
 ## Good to know
 
-- For a new release, change `version` at the top of the page. The download links follow it, but check the file sizes next to the buttons.
+- New releases need no change here. Every hour the site looks at the GitHub releases of the three apps and updates the download buttons, and `/latest.json`, which the apps read to tell people about a new version. A release counts once its notes say what is new, in the form that [AGENTS.md](AGENTS.md#release-notes) describes. To not wait for the hour, start **Deploy to GitHub Pages** under **Actions**. GitHub stops the hourly look when nothing in this repository changes for 60 days; turn it on again there.
 - When you change a text, change it in all three languages.
 - The page has to work without JavaScript. It is only there for the visitor's language, the light and dark button and some of the animations.
 - No cookies and no trackers, as the footer says.

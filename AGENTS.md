@@ -15,6 +15,32 @@ look at the page in a browser: all three languages, dark and light, at 360px and
 - Every key in `src/text/en.js` also has to be in `tr.js` and `ru.js`. Turkish says "sen", Russian says "вы".
 - Use the apps' own words for buttons and setup steps.
 
+## Release notes
+
+`src/latest.js` reads the GitHub releases of quietbox-desktop, quietbox-android and quietbox-ios. The download buttons and the "new version" window in the apps follow them, so the notes of every release have to look like this:
+
+```md
+## Yenilikler
+
+- **Kurulum daha hızlı:** any explanation
+
+---
+
+## What's new
+
+- **Setup is faster:** any explanation
+
+---
+
+## Что нового
+
+- **Настройка стала быстрее:** any explanation
+```
+
+- The apps show only the bold titles, so each has to make sense alone: "Wrong colour at start fixed", not "Fixed".
+- Nobody hears about a release before its notes have items in Turkish and English. Without Russian, Russians see the English ones.
+- A new release starts with these headings, which the release workflow of each app writes. If the form changes, change those and `src/latest.js` together.
+
 ## Code
 
 - One page, no components and no UI framework. Don't add dependencies for small things.
