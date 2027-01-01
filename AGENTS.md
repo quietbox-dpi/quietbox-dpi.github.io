@@ -1,0 +1,30 @@
+# AGENTS.md
+
+The quietbox website. Read [README.md](README.md) first: it says how to run it and what goes where.
+
+## Checks
+
+There are no tests. After a change, run `npm run build`, which must finish without errors or warnings, then
+look at the page in a browser: all three languages, dark and light, at 360px and 1280px wide.
+
+## Text
+
+- Plain, friendly words for people who aren't technical. Not defensive, and no marketing talk.
+- Check every claim about the apps against their repositories before writing it.
+- Write "iOS", not "iPhone". Recommend AltStore or SideStore for signing and Potatso for connecting apps, nothing else.
+- Every key in `src/text/en.js` also has to be in `tr.js` and `ru.js`. Turkish says "sen", Russian says "вы".
+- Use the apps' own words for buttons and setup steps.
+
+## Code
+
+- One page, no components and no UI framework. Don't add dependencies for small things.
+- Colours, shapes and animation timings come from the apps: `theme.slint` and `widgets.slint` in quietbox-desktop, `Motion.kt` and `PowerButton.kt` in quietbox-android. Use the colour variables at the top of `src/style.css`.
+- Animations are CSS only and stay inside the `prefers-reduced-motion: no-preference` block. Nothing may stay hidden without them.
+- Keep `cssMinify: false` and `compressHTML: true` in `astro.config.mjs`. The minifier breaks `animation-timeline`, and Astro's default drops the spaces between links.
+
+## Don't break
+
+- The addresses `/` (Turkish), `/en/` and `/ru/`. `/` sends visitors to their language, but not search engines.
+- `public/install/linux.sh` and `public/icon.png`, which the Linux install command downloads.
+- `public/google467e588d81948647.html`, which verifies the site with Google.
+- A push to `main` goes live right away. Use Conventional Commits.

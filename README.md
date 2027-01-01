@@ -1,0 +1,33 @@
+# quietbox-dpi.github.io
+
+English · [Türkçe](README.tr.md) · [Русский](README.ru.md)
+
+The website of quietbox: <https://quietbox-dpi.github.io>. One page in Turkish, English and
+Russian, built with [Astro](https://astro.build).
+
+## Run it
+
+You need Node.js 22.23.4 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+`npm run build` writes the finished site to `dist/`. Every push to `main` publishes it.
+
+## What goes where
+
+- `src/text`: all the text, one file per language. Fixing a typo or a translation only needs this.
+- `src/pages/[...lang].astro`: the page itself, the same one for every language.
+- `src/style.css`: the looks and the animations, which follow the desktop app.
+- `public/app-*.webp`: screenshots of the app, dark and light, in each language.
+- `public/embed-*.png`: the pictures that chats show under a link.
+- `public/install/linux.sh`: the Linux install command downloads this, and also `public/icon.png`. Don't move them.
+
+## Good to know
+
+- For a new release, change `version` at the top of the page. The download links follow it, but check the file sizes next to the buttons.
+- When you change a text, change it in all three languages.
+- The page has to work without JavaScript. It is only there to open the visitor's language and to switch between light and dark.
+- No cookies and no trackers, as the footer says.
