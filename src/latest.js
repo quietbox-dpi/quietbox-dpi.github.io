@@ -3,15 +3,19 @@
 
 const headings = { tr: /^## Yenilikler/, en: /^## What['’]s new/, ru: /^## Что нового/ };
 
-/** The bold titles of the list under a heading, or the whole item if it has none. */
+/** The bold titles of the first list under a heading, or the whole item if it has none. */
 function changes(notes, heading) {
   const lines = notes.replace(/<!--.*?-->/gs, '').split(/\r?\n/);
-  const start = lines.findIndex((line) => heading.test(line)) + 1;
-  if (!start) return [];
-  const end = lines.findIndex((line, i) => i >= start && /^(## |---)/.test(line));
-  return lines.slice(start, end < 0 ? undefined : end)
-    .filter((line) => /^[-*] +\S/.test(line))
-    .map((line) => (line.match(/\*\*(.+?):?\*\*/)?.[1] ?? line.slice(2)).replace(/[`*]/g, '').trim());
+  const isItem = (line) => /^[-*] +\S/.test(line);
+  const items = [];
+  let inside = false;
+  for (const line of lines) {
+    if (heading.test(line)) inside = true;
+    else if (inside && isItem(line)) items.push(line);
+    // text after the list ends it, unless it is indented and so part of an item
+    else if (inside && (/^(## |---)/.test(line) || (items.length && /^\S/.test(line)))) break;
+  }
+  return items.map((line) => (line.match(/\*\*(.+?):?\*\*/)?.[1] ?? line.slice(2)).replace(/[`*]/g, '').trim());
 }
 
 async function newest(app) {

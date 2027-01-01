@@ -38,6 +38,7 @@ look at the page in a browser: all three languages, dark and light, at 360px and
 ```
 
 - The apps show only the bold titles, so each has to make sense alone: "Wrong colour at start fixed", not "Fixed".
+- Only the first list under a heading counts. Remarks go below it.
 - Nobody hears about a release before its notes have items in Turkish and English. Without Russian, Russians see the English ones.
 - A new release starts with these headings, which the release workflow of each app writes. If the form changes, change those and `src/latest.js` together.
 
