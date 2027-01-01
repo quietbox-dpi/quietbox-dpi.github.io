@@ -1,6 +1,8 @@
 export default {
   title: 'quietbox: engelli siteleri aç',
   description: 'İnternet sağlayıcının engellediği siteleri açan ücretsiz uygulama. Windows, Linux, Android ve iOS için.',
+  locale: 'tr_TR',
+  embed: 'Engelli kelimesi kırmızı etikette duran Engelli siteleri aç yazısı ve büyük yeşil bir güç düğmesi',
   skip: 'İçeriğe geç',
   menu: 'Ana menü',
   language: 'Dil',

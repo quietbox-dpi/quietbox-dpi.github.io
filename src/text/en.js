@@ -1,6 +1,8 @@
 export default {
   title: 'quietbox: open blocked sites',
   description: 'A free app that opens sites your internet provider blocks. For Windows, Linux, Android and iOS.',
+  locale: 'en_US',
+  embed: 'The words Open blocked sites, with blocked on a red label, and a big green power button',
   skip: 'Skip to content',
   menu: 'Main',
   language: 'Language',
